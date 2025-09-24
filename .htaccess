@@ -1,0 +1,34 @@
+# ----------------------------------------------------------------------
+# Apache Server Configuration for Academic Counseling System
+# ----------------------------------------------------------------------
+
+# Turn on the rewrite engine
+RewriteEngine On
+
+# Set the base directory for rewrite rules.
+# This should match the subdirectory your project is in.
+RewriteBase /academic_counseling_system/
+
+# ----------------------------------------------------------------------
+# Security Rules
+# ----------------------------------------------------------------------
+
+# Block direct access to sensitive directories.
+# This returns a 403 Forbidden error if someone tries to access these paths.
+RewriteRule ^(config|includes|logs)/ - [F,L,NC]
+
+# Block access to specific sensitive files.
+RewriteRule ^(setup_database\.php|academic_counseling_system\.sql|README\.md)$ - [F,L,NC]
+
+# Prevent directory listing for all directories.
+Options -Indexes
+
+# ----------------------------------------------------------------------
+# Security Headers (requires mod_headers to be enabled in Apache)
+# ----------------------------------------------------------------------
+<IfModule mod_headers.c>
+    # Prevent Clickjacking attacks by ensuring the site is not embedded in an iframe on other domains.
+    Header always set X-Frame-Options "SAMEORIGIN"
+    # Prevent browsers from trying to guess the content-type, which can lead to XSS attacks.
+    Header always set X-Content-Type-Options "nosniff"
+</IfModule>
